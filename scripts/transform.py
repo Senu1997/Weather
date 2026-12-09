@@ -50,7 +50,7 @@ def transform_weather_data(ti, **kwargs) -> dict:
                 "date_id": date_id,
                 "temperature": float(day_summary.get("avgtemp_c", 0.0)),
                 "humidity": int(day_summary.get("avghumidity", 0)),
-                "pressure_mb": float(day_summary.get("avgvis_km", 0.0)),  # замените на нужное поле
+                "pressure_mb": float(day.get("hour", [{}])[0].get("pressure_mb", 1013.0)) if day.get("hour") else 1013.0,
                 "wind_kph": float(day_summary.get("maxwind_kph", 0.0)),
             })
             all_city.append({

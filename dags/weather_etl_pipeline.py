@@ -25,7 +25,6 @@ with DAG(
     max_active_runs=1,
     schedule_interval="0 5 * * *",
     tags=["weather", "etl"],
-    concurrency=1,
     max_active_tasks=1,
 ) as dag:
     start = EmptyOperator(

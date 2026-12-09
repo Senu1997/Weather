@@ -323,5 +323,27 @@ services:
       airflow-init:
         condition: service_completed_successfully
 
+  prometheus:
+    image: prom/prometheus:latest
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml
+    ports:
+      - "9090:9090"
+    networks:
+      - etl_network
+
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - "3001:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    networks:
+      - etl_network
+
+networks:
+  etl_network:
+    driver: bridge
+
 volumes:
   postgres-db-volume:
