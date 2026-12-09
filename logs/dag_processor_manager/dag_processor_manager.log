@@ -12,3 +12,387 @@ File Path                                    PID  Runtime      # DAGs    # Error
 /opt/airflow/dags/weather_etl_pipeline.py     67  0.04s             0           0                                                   0
 ================================================================================
 [2026-12-09T03:19:50.209+0000] {manager.py:465} INFO - Exiting gracefully upon receiving signal 15
+[2026-12-09T03:31:02.898+0000] {manager.py:483} INFO - Processing files using up to 2 processes at a time 
+[2026-12-09T03:31:02.901+0000] {manager.py:484} INFO - Process each file at most once every 30 seconds
+[2026-12-09T03:31:02.905+0000] {manager.py:485} INFO - Checking for new files in /opt/airflow/dags every 300 seconds
+[2026-12-09T03:31:02.908+0000] {manager.py:821} INFO - Searching for files in /opt/airflow/dags
+[2026-12-09T03:31:02.929+0000] {manager.py:824} INFO - There are 1 files in /opt/airflow/dags
+[2026-12-09T03:31:03.017+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                    PID  Runtime      # DAGs    # Errors  Last Runtime    Last Run      Last # of DB Queries
+-----------------------------------------  -----  ---------  --------  ----------  --------------  ----------  ----------------------
+/opt/airflow/dags/weather_etl_pipeline.py    104  0.03s             0           0                                                   0
+================================================================================
+[2026-12-09T03:31:33.231+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                    PID  Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-----------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/airflow/dags/weather_etl_pipeline.py    111  0.01s             0           1  0.08s           2026-12-09T03:31:03                       5
+================================================================================
+[2026-12-09T03:32:03.602+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                    PID  Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-----------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/airflow/dags/weather_etl_pipeline.py    118  0.01s             0           1  0.08s           2026-12-09T03:31:33                       5
+================================================================================
+[2026-12-09T03:32:33.877+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                    PID  Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-----------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/airflow/dags/weather_etl_pipeline.py    125  0.01s             0           1  0.08s           2026-12-09T03:32:03                       5
+================================================================================
+[2026-12-09T03:33:04.128+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                    PID  Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-----------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/airflow/dags/weather_etl_pipeline.py    132  0.01s             0           1  0.11s           2026-12-09T03:32:33                       5
+================================================================================
+[2026-12-09T03:33:11.782+0000] {manager.py:465} INFO - Exiting gracefully upon receiving signal 15
+[2026-12-09T03:37:11.715+0000] {manager.py:483} INFO - Processing files using up to 2 processes at a time 
+[2026-12-09T03:37:11.716+0000] {manager.py:484} INFO - Process each file at most once every 30 seconds
+[2026-12-09T03:37:11.717+0000] {manager.py:485} INFO - Checking for new files in /opt/airflow/dags every 300 seconds
+[2026-12-09T03:37:11.717+0000] {manager.py:821} INFO - Searching for files in /opt/airflow/dags
+[2026-12-09T03:37:11.733+0000] {manager.py:824} INFO - There are 1 files in /opt/airflow/dags
+[2026-12-09T03:37:11.819+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                    PID  Runtime      # DAGs    # Errors  Last Runtime    Last Run      Last # of DB Queries
+-----------------------------------------  -----  ---------  --------  ----------  --------------  ----------  ----------------------
+/opt/airflow/dags/weather_etl_pipeline.py    102  0.02s             0           0                                                   0
+================================================================================
+[2026-12-09T03:37:42.070+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                    PID  Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-----------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/airflow/dags/weather_etl_pipeline.py    109  0.02s             0           1  0.07s           2026-12-09T03:37:11                       5
+================================================================================
+[2026-12-09T03:38:12.327+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                    PID  Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-----------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/airflow/dags/weather_etl_pipeline.py    116  0.01s             0           1  0.12s           2026-12-09T03:37:42                       5
+================================================================================
+[2026-12-09T03:38:42.552+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                    PID  Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-----------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/airflow/dags/weather_etl_pipeline.py    124  0.01s             0           1  0.09s           2026-12-09T03:38:12                       5
+================================================================================
+[2026-12-09T03:39:12.787+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                    PID  Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-----------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/airflow/dags/weather_etl_pipeline.py    131  0.01s             0           1  0.09s           2026-12-09T03:38:42                       5
+================================================================================
+[2026-12-09T03:39:43.042+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                    PID  Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-----------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/airflow/dags/weather_etl_pipeline.py    139  0.01s             0           1  0.09s           2026-12-09T03:39:12                       5
+================================================================================
+[2026-12-09T03:40:13.316+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                    PID  Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-----------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/airflow/dags/weather_etl_pipeline.py    146  0.01s             0           1  0.10s           2026-12-09T03:39:43                       5
+================================================================================
+[2026-12-09T03:40:43.555+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                    PID  Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-----------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/airflow/dags/weather_etl_pipeline.py    154  0.00s             0           1  0.09s           2026-12-09T03:40:13                       5
+================================================================================
+[2026-12-09T03:41:13.773+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                    PID  Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-----------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/airflow/dags/weather_etl_pipeline.py    161  0.01s             0           1  0.11s           2026-12-09T03:40:43                       5
+================================================================================
+[2026-12-09T03:41:43.978+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                    PID  Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-----------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/airflow/dags/weather_etl_pipeline.py    168  0.01s             0           1  0.08s           2026-12-09T03:41:13                       5
+================================================================================
+[2026-12-09T03:42:12.231+0000] {manager.py:821} INFO - Searching for files in /opt/airflow/dags
+[2026-12-09T03:42:12.253+0000] {manager.py:824} INFO - There are 1 files in /opt/airflow/dags
+[2026-12-09T03:42:14.290+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                    PID  Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-----------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/airflow/dags/weather_etl_pipeline.py    175  0.00s             0           1  0.08s           2026-12-09T03:41:44                       5
+================================================================================
+[2026-12-09T03:42:44.516+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                    PID  Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-----------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/airflow/dags/weather_etl_pipeline.py    182  0.01s             0           1  0.08s           2026-12-09T03:42:14                       5
+================================================================================
+[2026-12-09T03:43:14.763+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                    PID  Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-----------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/airflow/dags/weather_etl_pipeline.py    189  0.01s             0           1  0.09s           2026-12-09T03:42:44                       5
+================================================================================
+[2026-12-09T03:43:16.394+0000] {manager.py:465} INFO - Exiting gracefully upon receiving signal 15
+[2026-12-09T03:46:06.859+0000] {manager.py:483} INFO - Processing files using up to 2 processes at a time 
+[2026-12-09T03:46:06.860+0000] {manager.py:484} INFO - Process each file at most once every 30 seconds
+[2026-12-09T03:46:06.860+0000] {manager.py:485} INFO - Checking for new files in /opt/airflow/dags every 300 seconds
+[2026-12-09T03:46:06.861+0000] {manager.py:821} INFO - Searching for files in /opt/airflow/dags
+[2026-12-09T03:46:06.880+0000] {manager.py:824} INFO - There are 1 files in /opt/airflow/dags
+[2026-12-09T03:46:07.040+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                    PID  Runtime      # DAGs    # Errors  Last Runtime    Last Run      Last # of DB Queries
+-----------------------------------------  -----  ---------  --------  ----------  --------------  ----------  ----------------------
+/opt/airflow/dags/weather_etl_pipeline.py     98  0.05s             0           0                                                   0
+================================================================================
+[2026-12-09T03:46:37.256+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                    PID  Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-----------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/airflow/dags/weather_etl_pipeline.py    105  0.01s             0           1  0.13s           2026-12-09T03:46:07                       5
+================================================================================
+[2026-12-09T03:47:07.523+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                    PID  Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-----------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/airflow/dags/weather_etl_pipeline.py    112  0.01s             0           1  0.10s           2026-12-09T03:46:37                       5
+================================================================================
+[2026-12-09T03:47:37.778+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                    PID  Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-----------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/airflow/dags/weather_etl_pipeline.py    119  0.01s             0           1  0.08s           2026-12-09T03:47:07                       5
+================================================================================
+[2026-12-09T03:48:08.021+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                    PID  Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-----------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/airflow/dags/weather_etl_pipeline.py    126  0.01s             0           1  0.11s           2026-12-09T03:47:37                       5
+================================================================================
+[2026-12-09T03:48:38.306+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                    PID  Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-----------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/airflow/dags/weather_etl_pipeline.py    132  0.01s             0           1  0.08s           2026-12-09T03:48:08                       5
+================================================================================
+[2026-12-09T03:49:00.247+0000] {manager.py:465} INFO - Exiting gracefully upon receiving signal 15
+[2026-12-09T03:50:48.499+0000] {manager.py:483} INFO - Processing files using up to 2 processes at a time 
+[2026-12-09T03:50:48.500+0000] {manager.py:484} INFO - Process each file at most once every 30 seconds
+[2026-12-09T03:50:48.501+0000] {manager.py:485} INFO - Checking for new files in /opt/airflow/dags every 300 seconds
+[2026-12-09T03:50:48.501+0000] {manager.py:821} INFO - Searching for files in /opt/airflow/dags
+[2026-12-09T03:50:48.519+0000] {manager.py:824} INFO - There are 1 files in /opt/airflow/dags
+[2026-12-09T03:50:48.653+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                    PID  Runtime      # DAGs    # Errors  Last Runtime    Last Run      Last # of DB Queries
+-----------------------------------------  -----  ---------  --------  ----------  --------------  ----------  ----------------------
+/opt/airflow/dags/weather_etl_pipeline.py    103  0.04s             0           0                                                   0
+================================================================================
+[2026-12-09T03:51:18.904+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                    PID  Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-----------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/airflow/dags/weather_etl_pipeline.py    110  0.01s             0           1  0.12s           2026-12-09T03:50:48                       5
+================================================================================
+[2026-12-09T03:51:49.181+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                    PID  Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-----------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/airflow/dags/weather_etl_pipeline.py    118  0.01s             0           1  0.11s           2026-12-09T03:51:19                       5
+================================================================================
+[2026-12-09T03:52:19.438+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                    PID  Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-----------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/airflow/dags/weather_etl_pipeline.py    125  0.01s             0           1  0.08s           2026-12-09T03:51:49                       5
+================================================================================
+[2026-12-09T03:52:49.668+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                    PID  Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-----------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/airflow/dags/weather_etl_pipeline.py    132  0.01s             0           1  0.07s           2026-12-09T03:52:19                       5
+================================================================================
+[2026-12-09T03:53:19.987+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                    PID  Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-----------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/airflow/dags/weather_etl_pipeline.py    139  0.01s             0           1  0.09s           2026-12-09T03:52:49                       5
+================================================================================
+[2026-12-09T03:53:50.193+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                  PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-----------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/airflow/dags/weather_etl_pipeline.py                           0           1  0.30s           2026-12-09T03:53:20                       5
+================================================================================
+[2026-12-09T03:54:20.693+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                    PID  Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-----------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/airflow/dags/weather_etl_pipeline.py    152  0.01s             0           1  0.13s           2026-12-09T03:53:50                       5
+================================================================================
+[2026-12-09T03:54:50.919+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                    PID  Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-----------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/airflow/dags/weather_etl_pipeline.py    159  0.01s             0           1  0.10s           2026-12-09T03:54:20                       5
+================================================================================
+[2026-12-09T03:55:21.226+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                    PID  Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-----------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/airflow/dags/weather_etl_pipeline.py    166  0.01s             0           1  0.08s           2026-12-09T03:54:50                       5
+================================================================================
+[2026-12-09T03:55:48.503+0000] {manager.py:821} INFO - Searching for files in /opt/airflow/dags
+[2026-12-09T03:55:48.520+0000] {manager.py:824} INFO - There are 1 files in /opt/airflow/dags
+[2026-12-09T03:55:51.440+0000] {manager.py:465} INFO - Exiting gracefully upon receiving signal 15
+[2026-12-09T03:57:34.040+0000] {manager.py:483} INFO - Processing files using up to 2 processes at a time 
+[2026-12-09T03:57:34.041+0000] {manager.py:484} INFO - Process each file at most once every 30 seconds
+[2026-12-09T03:57:34.041+0000] {manager.py:485} INFO - Checking for new files in /opt/airflow/dags every 300 seconds
+[2026-12-09T03:57:34.042+0000] {manager.py:821} INFO - Searching for files in /opt/airflow/dags
+[2026-12-09T03:57:34.058+0000] {manager.py:824} INFO - There are 1 files in /opt/airflow/dags
+[2026-12-09T03:57:34.171+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                    PID  Runtime      # DAGs    # Errors  Last Runtime    Last Run      Last # of DB Queries
+-----------------------------------------  -----  ---------  --------  ----------  --------------  ----------  ----------------------
+/opt/airflow/dags/weather_etl_pipeline.py    101  0.04s             0           0                                                   0
+================================================================================
+[2026-12-09T03:58:04.403+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                    PID  Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-----------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/airflow/dags/weather_etl_pipeline.py    108  0.01s             0           1  0.13s           2026-12-09T03:57:34                       5
+================================================================================
+[2026-12-09T03:58:34.657+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                    PID  Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-----------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/airflow/dags/weather_etl_pipeline.py    115  0.01s             0           1  0.07s           2026-12-09T03:58:04                       5
+================================================================================
+[2026-12-09T03:59:04.862+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                    PID  Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-----------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/airflow/dags/weather_etl_pipeline.py    122  0.01s             0           1  0.07s           2026-12-09T03:58:34                       5
+================================================================================
+[2026-12-09T03:59:35.253+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                    PID  Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-----------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/airflow/dags/weather_etl_pipeline.py    129  0.02s             0           1  0.07s           2026-12-09T03:59:04                       5
+================================================================================
+[2026-12-09T03:59:42.539+0000] {manager.py:465} INFO - Exiting gracefully upon receiving signal 15
+[2026-12-09T04:01:33.130+0000] {manager.py:483} INFO - Processing files using up to 2 processes at a time 
+[2026-12-09T04:01:33.130+0000] {manager.py:484} INFO - Process each file at most once every 30 seconds
+[2026-12-09T04:01:33.131+0000] {manager.py:485} INFO - Checking for new files in /opt/airflow/dags every 300 seconds
+[2026-12-09T04:01:33.131+0000] {manager.py:821} INFO - Searching for files in /opt/airflow/dags
+[2026-12-09T04:01:33.157+0000] {manager.py:824} INFO - There are 1 files in /opt/airflow/dags
+[2026-12-09T04:01:33.252+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                    PID  Runtime      # DAGs    # Errors  Last Runtime    Last Run      Last # of DB Queries
+-----------------------------------------  -----  ---------  --------  ----------  --------------  ----------  ----------------------
+/opt/airflow/dags/weather_etl_pipeline.py    101  0.03s             0           0                                                   0
+================================================================================
+[2026-12-09T04:02:03.436+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                  PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-----------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/airflow/dags/weather_etl_pipeline.py                           0           1  1.79s           2026-12-09T04:01:35                       5
+================================================================================
+[2026-12-09T04:02:33.645+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                  PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-----------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/airflow/dags/weather_etl_pipeline.py                           0           1  0.67s           2026-12-09T04:02:05                       5
+================================================================================
+[2026-12-09T04:03:03.831+0000] {manager.py:997} INFO - 
+================================================================================
+DAG File Processing Stats
+
+File Path                                  PID    Runtime      # DAGs    # Errors  Last Runtime    Last Run               Last # of DB Queries
+-----------------------------------------  -----  ---------  --------  ----------  --------------  -------------------  ----------------------
+/opt/airflow/dags/weather_etl_pipeline.py                           0           1  0.99s           2026-12-09T04:02:37                       5
+================================================================================
+[2026-12-09T04:03:17.306+0000] {manager.py:465} INFO - Exiting gracefully upon receiving signal 15
