@@ -1,0 +1,14 @@
+[2026-12-09T03:19:33.147+0000] {processor.py:186} INFO - Started process (PID=67) to work on /opt/airflow/dags/weather_etl_pipeline.py
+[2026-12-09T03:19:33.150+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/weather_etl_pipeline.py for tasks to queue
+[2026-12-09T03:19:33.153+0000] {logging_mixin.py:190} INFO - [2026-12-09T03:19:33.153+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/weather_etl_pipeline.py
+[2026-12-09T03:19:33.184+0000] {logging_mixin.py:190} INFO - [2026-12-09T03:19:33.180+0000] {dagbag.py:387} ERROR - Failed to import: /opt/airflow/dags/weather_etl_pipeline.py
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/dagbag.py", line 383, in parse
+    loader.exec_module(new_module)
+  File "<frozen importlib._bootstrap_external>", line 999, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/opt/airflow/dags/weather_etl_pipeline.py", line 7, in <module>
+    from scripts.extract import extract_task
+ModuleNotFoundError: No module named 'scripts.extract'
+[2026-12-09T03:19:33.186+0000] {processor.py:927} WARNING - No viable dags retrieved from /opt/airflow/dags/weather_etl_pipeline.py
+[2026-12-09T03:19:33.216+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/weather_etl_pipeline.py took 0.079 seconds
