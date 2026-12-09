@@ -1,0 +1,105 @@
+[2026-12-09T06:46:53.309+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-09T06:46:53.327+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: weather_etl_pipeline.data_quality_check scheduled__2026-12-08T00:00:00+00:00 [queued]>
+[2026-12-09T06:46:53.333+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: weather_etl_pipeline.data_quality_check scheduled__2026-12-08T00:00:00+00:00 [queued]>
+[2026-12-09T06:46:53.334+0000] {taskinstance.py:2867} INFO - Starting attempt 3 of 5
+[2026-12-09T06:46:53.344+0000] {taskinstance.py:2890} INFO - Executing <Task(PythonOperator): data_quality_check> on 2026-12-08 00:00:00+00:00
+[2026-12-09T06:46:53.360+0000] {warnings.py:112} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:70: DeprecationWarning: This process (pid=1210) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+
+[2026-12-09T06:46:53.363+0000] {standard_task_runner.py:72} INFO - Started process 1228 to run task
+[2026-12-09T06:46:53.362+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'weather_etl_pipeline', 'data_quality_check', 'scheduled__2026-12-08T00:00:00+00:00', '--job-id', '91', '--raw', '--subdir', 'DAGS_FOLDER/weather_etl_pipeline.py', '--cfg-path', '/tmp/tmpfiwpqjzn']
+[2026-12-09T06:46:53.366+0000] {standard_task_runner.py:105} INFO - Job 91: Subtask data_quality_check
+[2026-12-09T06:46:53.416+0000] {task_command.py:467} INFO - Running <TaskInstance: weather_etl_pipeline.data_quality_check scheduled__2026-12-08T00:00:00+00:00 [running]> on host 9a78da628069
+[2026-12-09T06:46:53.487+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='paramonova' AIRFLOW_CTX_DAG_ID='weather_etl_pipeline' AIRFLOW_CTX_TASK_ID='data_quality_check' AIRFLOW_CTX_EXECUTION_DATE='2026-12-08T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='3' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-12-08T00:00:00+00:00'
+[2026-12-09T06:46:53.488+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-09T06:46:53.512+0000] {logging_mixin.py:190} INFO - Validating DataFrame with 35 rows and columns: ['city_id', 'date_id', 'temperature', 'humidity', 'pressure_mb', 'wind_kph']
+[2026-12-09T06:46:53.514+0000] {context_factory.py:403} INFO - Could not find local file-backed GX project
+[2026-12-09T06:46:53.516+0000] {base.py:1402} INFO - Created temporary directory '/tmp/tmpwchmqaxo' for ephemeral docs site
+[2026-12-09T06:46:53.518+0000] {config.py:191} INFO - Loading 'datasources' ->
+[]
+[2026-12-09T06:46:53.589+0000] {logging_mixin.py:190} WARNING - Calculating Metrics:   0%|          | 0/2 [00:00<?, ?it/s]
+[2026-12-09T06:46:53.589+0000] {logging_mixin.py:190} WARNING - Calculating Metrics:   0%|          | 0/2 [00:00<?, ?it/s]
+[2026-12-09T06:46:53.591+0000] {logging_mixin.py:190} WARNING - Calculating Metrics:  50%|#####     | 1/2 [00:00<00:00, 646.37it/s]
+[2026-12-09T06:46:53.591+0000] {logging_mixin.py:190} WARNING - Calculating Metrics:  50%|#####     | 1/2 [00:00<00:00, 471.01it/s]
+[2026-12-09T06:46:53.592+0000] {logging_mixin.py:190} WARNING - Calculating Metrics: 100%|##########| 2/2 [00:00<00:00, 774.00it/s]
+[2026-12-09T06:46:53.592+0000] {logging_mixin.py:190} WARNING - Calculating Metrics: 100%|##########| 2/2 [00:00<00:00, 654.95it/s]
+[2026-12-09T06:46:53.593+0000] {logging_mixin.py:190} WARNING - Calculating Metrics: 100%|##########| 2/2 [00:00<00:00, 584.29it/s]
+[2026-12-09T06:46:53.593+0000] {logging_mixin.py:190} WARNING - Calculating Metrics: 100%|##########| 2/2 [00:00<00:00, 528.72it/s]
+[2026-12-09T06:46:53.594+0000] {logging_mixin.py:190} INFO - [PASS] ExpectColumnToExist
+[2026-12-09T06:46:53.596+0000] {logging_mixin.py:190} WARNING - Calculating Metrics:   0%|          | 0/2 [00:00<?, ?it/s]
+[2026-12-09T06:46:53.597+0000] {logging_mixin.py:190} WARNING - Calculating Metrics:   0%|          | 0/2 [00:00<?, ?it/s]
+[2026-12-09T06:46:53.598+0000] {logging_mixin.py:190} WARNING - Calculating Metrics:  50%|#####     | 1/2 [00:00<00:00, 1057.30it/s]
+[2026-12-09T06:46:53.598+0000] {logging_mixin.py:190} WARNING - Calculating Metrics:  50%|#####     | 1/2 [00:00<00:00, 717.59it/s] 
+[2026-12-09T06:46:53.599+0000] {logging_mixin.py:190} WARNING - Calculating Metrics: 100%|##########| 2/2 [00:00<00:00, 1126.59it/s]
+[2026-12-09T06:46:53.599+0000] {logging_mixin.py:190} WARNING - Calculating Metrics: 100%|##########| 2/2 [00:00<00:00, 913.59it/s] 
+[2026-12-09T06:46:53.599+0000] {logging_mixin.py:190} WARNING - Calculating Metrics: 100%|##########| 2/2 [00:00<00:00, 770.59it/s]
+[2026-12-09T06:46:53.600+0000] {logging_mixin.py:190} WARNING - Calculating Metrics: 100%|##########| 2/2 [00:00<00:00, 665.13it/s]
+[2026-12-09T06:46:53.601+0000] {logging_mixin.py:190} INFO - [PASS] ExpectColumnToExist
+[2026-12-09T06:46:53.603+0000] {logging_mixin.py:190} WARNING - Calculating Metrics:   0%|          | 0/2 [00:00<?, ?it/s]
+[2026-12-09T06:46:53.603+0000] {logging_mixin.py:190} WARNING - Calculating Metrics:   0%|          | 0/2 [00:00<?, ?it/s]
+[2026-12-09T06:46:53.604+0000] {logging_mixin.py:190} WARNING - Calculating Metrics:  50%|#####     | 1/2 [00:00<00:00, 1081.28it/s]
+[2026-12-09T06:46:53.605+0000] {logging_mixin.py:190} WARNING - Calculating Metrics:  50%|#####     | 1/2 [00:00<00:00, 756.28it/s] 
+[2026-12-09T06:46:53.606+0000] {logging_mixin.py:190} WARNING - Calculating Metrics: 100%|##########| 2/2 [00:00<00:00, 690.08it/s]
+[2026-12-09T06:46:53.609+0000] {logging_mixin.py:190} WARNING - Calculating Metrics: 100%|##########| 2/2 [00:00<00:00, 397.06it/s]
+[2026-12-09T06:46:53.609+0000] {logging_mixin.py:190} WARNING - Calculating Metrics: 100%|##########| 2/2 [00:00<00:00, 357.45it/s]
+[2026-12-09T06:46:53.610+0000] {logging_mixin.py:190} WARNING - Calculating Metrics: 100%|##########| 2/2 [00:00<00:00, 327.00it/s]
+[2026-12-09T06:46:53.611+0000] {logging_mixin.py:190} INFO - [PASS] ExpectColumnToExist
+[2026-12-09T06:46:53.630+0000] {logging_mixin.py:190} WARNING - Calculating Metrics:   0%|          | 0/8 [00:00<?, ?it/s]
+[2026-12-09T06:46:53.631+0000] {logging_mixin.py:190} WARNING - Calculating Metrics:   0%|          | 0/8 [00:00<?, ?it/s]
+[2026-12-09T06:46:53.632+0000] {logging_mixin.py:190} WARNING - Calculating Metrics:  25%|##5       | 2/8 [00:00<00:00, 2049.50it/s]
+[2026-12-09T06:46:53.632+0000] {logging_mixin.py:190} WARNING - Calculating Metrics:  25%|##5       | 2/8 [00:00<00:00, 1420.11it/s]
+[2026-12-09T06:46:53.633+0000] {logging_mixin.py:190} WARNING - Calculating Metrics:  38%|###7      | 3/8 [00:00<00:00, 1706.62it/s]
+[2026-12-09T06:46:53.633+0000] {logging_mixin.py:190} WARNING - Calculating Metrics:  38%|###7      | 3/8 [00:00<00:00, 1441.51it/s]
+[2026-12-09T06:46:53.634+0000] {logging_mixin.py:190} WARNING - Calculating Metrics:  50%|#####     | 4/8 [00:00<00:00, 1301.87it/s]
+[2026-12-09T06:46:53.634+0000] {logging_mixin.py:190} WARNING - Calculating Metrics:  50%|#####     | 4/8 [00:00<00:00, 1164.36it/s]
+[2026-12-09T06:46:53.638+0000] {logging_mixin.py:190} WARNING - Calculating Metrics: 100%|##########| 8/8 [00:00<00:00, 1145.40it/s]
+[2026-12-09T06:46:53.638+0000] {logging_mixin.py:190} WARNING - Calculating Metrics: 100%|##########| 8/8 [00:00<00:00, 1076.33it/s]
+[2026-12-09T06:46:53.639+0000] {logging_mixin.py:190} WARNING - Calculating Metrics: 100%|##########| 8/8 [00:00<00:00, 1029.43it/s]
+[2026-12-09T06:46:53.639+0000] {logging_mixin.py:190} WARNING - Calculating Metrics: 100%|##########| 8/8 [00:00<00:00, 980.72it/s] 
+[2026-12-09T06:46:53.643+0000] {logging_mixin.py:190} INFO - [PASS] ExpectColumnValuesToNotBeNull
+[2026-12-09T06:46:53.658+0000] {logging_mixin.py:190} WARNING - Calculating Metrics:   0%|          | 0/8 [00:00<?, ?it/s]
+[2026-12-09T06:46:53.659+0000] {logging_mixin.py:190} WARNING - Calculating Metrics:   0%|          | 0/8 [00:00<?, ?it/s]
+[2026-12-09T06:46:53.660+0000] {logging_mixin.py:190} WARNING - Calculating Metrics:  25%|##5       | 2/8 [00:00<00:00, 1601.49it/s]
+[2026-12-09T06:46:53.660+0000] {logging_mixin.py:190} WARNING - Calculating Metrics:  25%|##5       | 2/8 [00:00<00:00, 1224.08it/s]
+[2026-12-09T06:46:53.661+0000] {logging_mixin.py:190} WARNING - Calculating Metrics:  38%|###7      | 3/8 [00:00<00:00, 1433.30it/s]
+[2026-12-09T06:46:53.661+0000] {logging_mixin.py:190} WARNING - Calculating Metrics:  38%|###7      | 3/8 [00:00<00:00, 1137.49it/s]
+[2026-12-09T06:46:53.662+0000] {logging_mixin.py:190} WARNING - Calculating Metrics:  50%|#####     | 4/8 [00:00<00:00, 1169.96it/s]
+[2026-12-09T06:46:53.663+0000] {logging_mixin.py:190} WARNING - Calculating Metrics:  50%|#####     | 4/8 [00:00<00:00, 1057.57it/s]
+[2026-12-09T06:46:53.664+0000] {logging_mixin.py:190} WARNING - Calculating Metrics: 100%|##########| 8/8 [00:00<00:00, 1402.54it/s]
+[2026-12-09T06:46:53.665+0000] {logging_mixin.py:190} WARNING - Calculating Metrics: 100%|##########| 8/8 [00:00<00:00, 1304.40it/s]
+[2026-12-09T06:46:53.665+0000] {logging_mixin.py:190} WARNING - Calculating Metrics: 100%|##########| 8/8 [00:00<00:00, 1213.59it/s]
+[2026-12-09T06:46:53.666+0000] {logging_mixin.py:190} WARNING - Calculating Metrics: 100%|##########| 8/8 [00:00<00:00, 1123.16it/s]
+[2026-12-09T06:46:53.669+0000] {logging_mixin.py:190} INFO - [PASS] ExpectColumnValuesToNotBeNull
+[2026-12-09T06:46:53.683+0000] {logging_mixin.py:190} WARNING - Calculating Metrics:   0%|          | 0/8 [00:00<?, ?it/s]
+[2026-12-09T06:46:53.683+0000] {logging_mixin.py:190} WARNING - Calculating Metrics:   0%|          | 0/8 [00:00<?, ?it/s]
+[2026-12-09T06:46:53.684+0000] {logging_mixin.py:190} WARNING - Calculating Metrics:  25%|##5       | 2/8 [00:00<00:00, 1592.67it/s]
+[2026-12-09T06:46:53.685+0000] {logging_mixin.py:190} WARNING - Calculating Metrics:  25%|##5       | 2/8 [00:00<00:00, 1176.03it/s]
+[2026-12-09T06:46:53.685+0000] {logging_mixin.py:190} WARNING - Calculating Metrics:  38%|###7      | 3/8 [00:00<00:00, 1465.00it/s]
+[2026-12-09T06:46:53.685+0000] {logging_mixin.py:190} WARNING - Calculating Metrics:  38%|###7      | 3/8 [00:00<00:00, 1265.76it/s]
+[2026-12-09T06:46:53.686+0000] {logging_mixin.py:190} WARNING - Calculating Metrics:  50%|#####     | 4/8 [00:00<00:00, 1321.35it/s]
+[2026-12-09T06:46:53.686+0000] {logging_mixin.py:190} WARNING - Calculating Metrics:  50%|#####     | 4/8 [00:00<00:00, 1175.78it/s]
+[2026-12-09T06:46:53.688+0000] {logging_mixin.py:190} WARNING - Calculating Metrics: 100%|##########| 8/8 [00:00<00:00, 1577.92it/s]
+[2026-12-09T06:46:53.689+0000] {logging_mixin.py:190} WARNING - Calculating Metrics: 100%|##########| 8/8 [00:00<00:00, 1464.75it/s]
+[2026-12-09T06:46:53.689+0000] {logging_mixin.py:190} WARNING - Calculating Metrics: 100%|##########| 8/8 [00:00<00:00, 1359.30it/s]
+[2026-12-09T06:46:53.689+0000] {logging_mixin.py:190} WARNING - Calculating Metrics: 100%|##########| 8/8 [00:00<00:00, 1283.84it/s]
+[2026-12-09T06:46:53.693+0000] {logging_mixin.py:190} INFO - [PASS] ExpectColumnValuesToNotBeNull
+[2026-12-09T06:46:53.709+0000] {logging_mixin.py:190} WARNING - Calculating Metrics:   0%|          | 0/10 [00:00<?, ?it/s]
+[2026-12-09T06:46:53.710+0000] {logging_mixin.py:190} WARNING - Calculating Metrics:   0%|          | 0/10 [00:00<?, ?it/s]
+[2026-12-09T06:46:53.711+0000] {logging_mixin.py:190} WARNING - Calculating Metrics:  20%|##        | 2/10 [00:00<00:00, 2176.60it/s]
+[2026-12-09T06:46:53.711+0000] {logging_mixin.py:190} WARNING - Calculating Metrics:  20%|##        | 2/10 [00:00<00:00, 1499.30it/s]
+[2026-12-09T06:46:53.712+0000] {logging_mixin.py:190} WARNING - Calculating Metrics:  30%|###       | 3/10 [00:00<00:00, 1719.68it/s]
+[2026-12-09T06:46:53.712+0000] {logging_mixin.py:190} WARNING - Calculating Metrics:  30%|###       | 3/10 [00:00<00:00, 1359.14it/s]
+[2026-12-09T06:46:53.714+0000] {logging_mixin.py:190} WARNING - Calculating Metrics:  50%|#####     | 5/10 [00:00<00:00, 1267.24it/s]
+[2026-12-09T06:46:53.714+0000] {logging_mixin.py:190} WARNING - Calculating Metrics:  50%|#####     | 5/10 [00:00<00:00, 1117.65it/s]
+[2026-12-09T06:46:53.719+0000] {logging_mixin.py:190} WARNING - Calculating Metrics: 100%|##########| 10/10 [00:00<00:00, 1113.70it/s]
+[2026-12-09T06:46:53.719+0000] {logging_mixin.py:190} WARNING - Calculating Metrics: 100%|##########| 10/10 [00:00<00:00, 1047.32it/s]
+[2026-12-09T06:46:53.720+0000] {logging_mixin.py:190} WARNING - Calculating Metrics: 100%|##########| 10/10 [00:00<00:00, 1002.87it/s]
+[2026-12-09T06:46:53.721+0000] {logging_mixin.py:190} WARNING - Calculating Metrics: 100%|##########| 10/10 [00:00<00:00, 950.81it/s] 
+[2026-12-09T06:46:53.726+0000] {logging_mixin.py:190} INFO - [PASS] ExpectColumnValuesToBeBetween
+[2026-12-09T06:46:53.727+0000] {logging_mixin.py:190} INFO - All data quality checks passed
+[2026-12-09T06:46:53.728+0000] {python.py:240} INFO - Done. Returned value was: All checks passed
+[2026-12-09T06:46:53.752+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-09T06:46:53.753+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=weather_etl_pipeline, task_id=data_quality_check, run_id=scheduled__2026-12-08T00:00:00+00:00, execution_date=20261208T000000, start_date=20261209T064653, end_date=20261209T064653
+[2026-12-09T06:46:53.819+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-12-09T06:46:53.844+0000] {taskinstance.py:3901} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-12-09T06:46:53.847+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

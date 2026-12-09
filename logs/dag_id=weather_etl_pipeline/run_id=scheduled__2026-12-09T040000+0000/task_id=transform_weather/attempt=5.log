@@ -1,0 +1,20 @@
+[2026-12-09T05:20:38.578+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-09T05:20:38.595+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: weather_etl_pipeline.transform_weather scheduled__2026-12-09T04:00:00+00:00 [queued]>
+[2026-12-09T05:20:38.601+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: weather_etl_pipeline.transform_weather scheduled__2026-12-09T04:00:00+00:00 [queued]>
+[2026-12-09T05:20:38.603+0000] {taskinstance.py:2867} INFO - Starting attempt 5 of 7
+[2026-12-09T05:20:38.613+0000] {taskinstance.py:2890} INFO - Executing <Task(PythonOperator): transform_weather> on 2026-12-09 04:00:00+00:00
+[2026-12-09T05:20:38.626+0000] {warnings.py:112} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:70: DeprecationWarning: This process (pid=1219) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+
+[2026-12-09T05:20:38.628+0000] {standard_task_runner.py:72} INFO - Started process 1237 to run task
+[2026-12-09T05:20:38.628+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'weather_etl_pipeline', 'transform_weather', 'scheduled__2026-12-09T04:00:00+00:00', '--job-id', '67', '--raw', '--subdir', 'DAGS_FOLDER/weather_etl_pipeline.py', '--cfg-path', '/tmp/tmpsj6y0q1q']
+[2026-12-09T05:20:38.631+0000] {standard_task_runner.py:105} INFO - Job 67: Subtask transform_weather
+[2026-12-09T05:20:38.674+0000] {task_command.py:467} INFO - Running <TaskInstance: weather_etl_pipeline.transform_weather scheduled__2026-12-09T04:00:00+00:00 [running]> on host fd17f0555988
+[2026-12-09T05:20:38.755+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='paramonova' AIRFLOW_CTX_DAG_ID='weather_etl_pipeline' AIRFLOW_CTX_TASK_ID='transform_weather' AIRFLOW_CTX_EXECUTION_DATE='2026-12-09T04:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='5' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-12-09T04:00:00+00:00'
+[2026-12-09T05:20:38.756+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-09T05:20:38.925+0000] {python.py:240} INFO - Done. Returned value was: {'fact': [{'city_id': 'moscow', 'date_id': '2026120908', 'temperature': -2.9, 'humidity': 95, 'pressure_mb': 1001.0, 'wind_kph': 8.6}], 'city': [{'city_id': 'moscow', 'name': 'Moscow', 'country': 'Russia', 'lat': 55.7522, 'lon': 37.6156}], 'date': [{'date_id': '2026120908', 'date': '2026-12-09T08:15:00', 'year': 2026, 'month': 12, 'day': 9, 'hour': 8}]}
+[2026-12-09T05:20:38.955+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-09T05:20:38.956+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=weather_etl_pipeline, task_id=transform_weather, run_id=scheduled__2026-12-09T04:00:00+00:00, execution_date=20261209T040000, start_date=20261209T052038, end_date=20261209T052038
+[2026-12-09T05:20:39.004+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-12-09T05:20:39.027+0000] {taskinstance.py:3901} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-12-09T05:20:39.036+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

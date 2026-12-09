@@ -1,0 +1,28 @@
+[2026-12-09T08:00:50.364+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-09T08:00:50.394+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: weather_etl_pipeline.city_moscow.extract_weather scheduled__2026-01-01T05:00:00+00:00 [queued]>
+[2026-12-09T08:00:50.405+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: weather_etl_pipeline.city_moscow.extract_weather scheduled__2026-01-01T05:00:00+00:00 [queued]>
+[2026-12-09T08:00:50.406+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 3
+[2026-12-09T08:00:50.427+0000] {taskinstance.py:2890} INFO - Executing <Task(PythonOperator): city_moscow.extract_weather> on 2026-01-01 05:00:00+00:00
+[2026-12-09T08:00:50.453+0000] {warnings.py:112} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:70: DeprecationWarning: This process (pid=135) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+
+[2026-12-09T08:00:50.458+0000] {standard_task_runner.py:72} INFO - Started process 160 to run task
+[2026-12-09T08:00:50.457+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'weather_etl_pipeline', 'city_moscow.extract_weather', 'scheduled__2026-01-01T05:00:00+00:00', '--job-id', '113', '--raw', '--subdir', 'DAGS_FOLDER/weather_etl_pipeline.py', '--cfg-path', '/tmp/tmpmr28gs22']
+[2026-12-09T08:00:50.463+0000] {standard_task_runner.py:105} INFO - Job 113: Subtask city_moscow.extract_weather
+[2026-12-09T08:00:50.597+0000] {task_command.py:467} INFO - Running <TaskInstance: weather_etl_pipeline.city_moscow.extract_weather scheduled__2026-01-01T05:00:00+00:00 [running]> on host 2404ead94411
+[2026-12-09T08:00:50.778+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='paramonova' AIRFLOW_CTX_DAG_ID='weather_etl_pipeline' AIRFLOW_CTX_TASK_ID='city_moscow.extract_weather' AIRFLOW_CTX_EXECUTION_DATE='2026-01-01T05:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-01-01T05:00:00+00:00'
+[2026-12-09T08:00:50.780+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-09T08:00:50.842+0000] {logging_mixin.py:190} INFO - Fetching Moscow for 2026-12-09...
+[2026-12-09T08:00:52.654+0000] {logging_mixin.py:190} INFO - Fetching Moscow for 2026-12-08...
+[2026-12-09T08:00:54.325+0000] {logging_mixin.py:190} INFO - Fetching Moscow for 2026-12-07...
+[2026-12-09T08:00:56.058+0000] {logging_mixin.py:190} INFO - Fetching Moscow for 2026-12-06...
+[2026-12-09T08:00:57.743+0000] {logging_mixin.py:190} INFO - Fetching Moscow for 2026-12-05...
+[2026-12-09T08:00:59.396+0000] {logging_mixin.py:190} INFO - Fetching Moscow for 2026-12-04...
+[2026-12-09T08:01:01.091+0000] {logging_mixin.py:190} INFO - Fetching Moscow for 2026-12-03...
+[2026-12-09T08:01:03.398+0000] {logging_mixin.py:190} INFO - Data saved to S3: raw/weather/2026-01-01/Moscow.json
+[2026-12-09T08:01:03.400+0000] {python.py:240} INFO - Done. Returned value was: {'Moscow': 'raw/weather/2026-01-01/Moscow.json'}
+[2026-12-09T08:01:03.438+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-09T08:01:03.439+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=weather_etl_pipeline, task_id=city_moscow.extract_weather, run_id=scheduled__2026-01-01T05:00:00+00:00, execution_date=20260101T050000, start_date=20261209T080050, end_date=20261209T080103
+[2026-12-09T08:01:03.526+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-12-09T08:01:03.575+0000] {taskinstance.py:3901} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-12-09T08:01:03.579+0000] {local_task_job_runner.py:245} INFO - ::endgroup::
