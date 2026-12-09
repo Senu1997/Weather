@@ -16,15 +16,15 @@ services:
     networks:
       - data_pipeline_net
 
-  pgsty-silo: # MinIO как S3-совместимое хранилище
-    image: minio/minio:latest
+  pgsty-silo: # S3-совместимое хранилище (PGSTY Silo - форк MinIO)
+    image: pgsty/silo:latest # <-- ИЗМЕНЕНО ЗДЕСЬ
     container_name: pgsty_silo
     environment:
-      MINIO_ROOT_USER: ${S3_ACCESS_KEY}
-      MINIO_ROOT_PASSWORD: ${S3_SECRET_KEY}
+      MINIO_ROOT_USER: ${S3_USER}      # Silo полностью поддерживает переменные MinIO
+      MINIO_ROOT_PASSWORD: ${S3_PASSWORD}
     ports:
-      - "9000:9000"
-      - "9001:9001"
+      - "9000:9000"  # API порт
+      - "9001:9001"  # Порт веб-консоли
     command: server /data --console-address ":9001"
     volumes:
       - minio_data:/data
