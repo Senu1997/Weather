@@ -1,9 +1,16 @@
-import requests
-import boto3
-import json
 import os
+import json
 import time
-from tenacity import retry, wait_exponential, stop_after_attempt, retry_if_exception_type
+from datetime import datetime, timedelta
+
+import boto3
+import requests
+from tenacity import (
+    retry,
+    wait_exponential,
+    stop_after_attempt,
+    retry_if_exception_type,
+)
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -12,10 +19,13 @@ load_dotenv()
 @retry(
     stop=stop_after_attempt(3),
     wait=wait_exponential(multiplier=1, min=2, max=10),
-    retry=retry_if_exception_type(requests.exceptions.HTTPError)
+    retry=retry_if_exception_type(requests.exceptions.HTTPError),
 )
-def fetch_weather_data(city: str, api_key: str) -> dict:
-    url = f"http://api.weatherapi.com/v1/current.json?key={api_key}&q={city}&aqi=no"
+def fetch_historical_weather(city: str, api_key: str, date_str: str) -> dict:
+    """Историческая погода для города на конкретную дату (YYYY-MM-DD)."""
+    url = (
+        f"http://api.weatherapi.com/v1/history.json?key={api_key}&q={city}&dt={date_str}"
+    )
     response = requests.get(url, timeout=10)
 
     if response.status_code == 429:
@@ -24,33 +34,53 @@ def fetch_weather_data(city: str, api_key: str) -> dict:
     return response.json()
 
 
-def save_to_datalake(data: dict, city: str, execution_date: str):
+def save_to_datalake(data: list, city: str, execution_date: str) -> str:
+    """Сохраняет список ответов API (по дням) в MinIO/S3."""
     s3 = boto3.client(
-        's3',
-        endpoint_url=os.getenv('S3_ENDPOINT'),
-        aws_access_key_id=os.getenv('S3_ACCESS_KEY'),
-        aws_secret_access_key=os.getenv('S3_SECRET_KEY')
+        "s3",
+        endpoint_url=os.getenv("S3_ENDPOINT"),
+        aws_access_key_id=os.getenv("S3_ACCESS_KEY"),
+        aws_secret_access_key=os.getenv("S3_SECRET_KEY"),
     )
-
-    # Партиционирование: raw/weather/YYYY/MM/DD/city.json
+    # путь: raw/weather/<execution_date>/<city>.json
     path = f"raw/weather/{execution_date}/{city}.json"
-
     s3.put_object(
-        Bucket=os.getenv('S3_BUCKET'),
+        Bucket=os.getenv("S3_BUCKET"),
         Key=path,
-        Body=json.dumps(data, ensure_ascii=False)
+        Body=json.dumps(data, ensure_ascii=False),
     )
     print(f"Data saved to S3: {path}")
+    return path
 
 
-def extract_task(city: str, execution_date: str, **kwargs):
-    api_key = os.getenv('WEATHER_API_KEY')
+def extract_task(cities: list, execution_date: str, **kwargs) -> dict:
+    """
+    Для каждого города собирает данные за 7 дней (сегодня и 6 дней назад)
+    и сохраняет в S3 одним JSON-файлом на город.
+    Возвращает словарь {city: s3_path} для передачи в XCom.
+    """
+    api_key = os.getenv("WEATHER_API_KEY")
+    if not api_key:
+        raise ValueError("WEATHER_API_KEY is not set")
 
-    # Throttling: пауза 1.5 секунды между запросами для соблюдения лимитов бесплатного тарифа
-    time.sleep(1.5)
+    today = datetime.now()
+    # 7 дат: сегодня, вчера, ..., 6 дней назад
+    dates_to_fetch = [
+        (today - timedelta(days=i)).strftime("%Y-%m-%d") for i in range(7)
+    ]
 
-    data = fetch_weather_data(city, api_key)
-    save_to_datalake(data, city, execution_date)
+    result_paths = {}
 
-    # Передаем путь в XCom для следующей задачи
-    return f"raw/weather/{execution_date}/{city}.json"
+    for city in cities:
+        all_data = []
+        for date_str in dates_to_fetch:
+            print(f"Fetching {city} for {date_str}...")
+            # Пауза для соблюдения лимитов бесплатного тарифа
+            time.sleep(1.5)
+            data = fetch_historical_weather(city, api_key, date_str)
+            all_data.append(data)
+
+        path = save_to_datalake(all_data, city, execution_date)
+        result_paths[city] = path
+
+    return result_paths

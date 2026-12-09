@@ -1,3 +1,4 @@
+--docker compose exec postgres_dwh psql -U postgres -d postgres
 -- Таблица измерений: Город
 CREATE TABLE IF NOT EXISTS dim_city (
     city_id VARCHAR(50) PRIMARY KEY,

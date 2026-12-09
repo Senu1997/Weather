@@ -1,5 +1,6 @@
-import pandas as pd
 import os
+
+import pandas as pd
 from sqlalchemy import create_engine, text
 from dotenv import load_dotenv
 
@@ -7,48 +8,61 @@ load_dotenv()
 
 
 def get_db_engine():
-    user = os.getenv('POSTGRES_USER')
-    pwd = os.getenv('POSTGRES_PASSWORD')
-    host = 'postgres'  # Имя сервиса в Docker Compose
-    db = os.getenv('POSTGRES_DB')
-    return create_engine(f"postgresql+psycopg2://{user}:{pwd}@{host}:5432/{db}")
+    user = os.getenv("POSTGRES_USER")
+    pwd = os.getenv("POSTGRES_PASSWORD")
+    host = "postgres_dwh"
+    db = os.getenv("POSTGRES_DB")
+    return create_engine(
+        f"postgresql+psycopg2://{user}:{pwd}@{host}:5432/{db}",
+        pool_pre_ping=True,
+        pool_recycle=1800,
+    )
 
 
-def upsert_data(df: pd.DataFrame, table_name: str, conflict_key: str):
+def upsert_data(df: pd.DataFrame, table_name: str, conflict_keys):
+    if df.empty:
+        print(f"No rows for {table_name}, skip")
+        return
+
+    if isinstance(conflict_keys, str):
+        conflict_keys = [k.strip() for k in conflict_keys.split(",")]
+
     engine = get_db_engine()
-
-    # Формируем список колонок для обновления (все, кроме ключа конфликта)
-    cols = [c for c in df.columns if c != conflict_key]
+    cols = [c for c in df.columns if c not in conflict_keys]
     update_stmt = ", ".join([f"{c} = EXCLUDED.{c}" for c in cols])
+    conflict_clause = ", ".join(conflict_keys)
 
-    # Создаем временную таблицу для безопасного UPSERT
     temp_table = f"temp_{table_name}"
-    df.to_sql(temp_table, engine, if_exists='replace', index=False)
+    df.to_sql(temp_table, engine, if_exists="replace", index=False)
 
-    with engine.connect() as conn:
-        query = text(f"""
-            INSERT INTO {table_name} ({', '.join(df.columns)})
+    with engine.begin() as conn:  # SQLAlchemy 1.x/2.x: commit автоматом
+        query = text(
+            f"""
+            INSERT INTO {table_name} ({", ".join(df.columns)})
             SELECT * FROM {temp_table}
-            ON CONFLICT ({conflict_key}) 
+            ON CONFLICT ({conflict_clause})
             DO UPDATE SET {update_stmt}
-        """)
+            """
+        )
         conn.execute(query)
-        conn.execute(text(f"DROP TABLE {temp_table}"))
-        conn.commit()
-    print(f"Successfully upserted data into {table_name}")
+
+
+    print(f"Successfully upserted {len(df)} rows into {table_name}")
 
 
 def load_task(ti, **kwargs):
-    transformed_data = ti.xcom_pull(task_ids='transform_weather')
+    transformed_data = ti.xcom_pull(task_ids="transform_weather")
+    if not transformed_data:
+        raise ValueError("No data from transform_weather")
 
-    df_fact = pd.DataFrame(transformed_data['fact'])
-    df_city = pd.DataFrame(transformed_data['city'])
-    df_date = pd.DataFrame(transformed_data['date'])
+    df_fact = pd.DataFrame(transformed_data["fact"])
+    df_city = pd.DataFrame(transformed_data["city"])
+    df_date = pd.DataFrame(transformed_data["date"])
 
-    # Загрузка справочников (ON CONFLICT DO NOTHING, так как они редко меняются)
-    # Для упрощения используем тот же upsert, но можно оптимизировать
-    upsert_data(df_city, 'dim_city', 'city_id')
-    upsert_data(df_date, 'dim_date', 'date_id')
+    # Приводим дату к типу date (если колонка в БД типа date)
+    if not df_date.empty:
+        df_date["date"] = pd.to_datetime(df_date["date"]).dt.date
 
-    # Загрузка фактов (ON CONFLICT DO UPDATE)
-    upsert_data(df_fact, 'fact_weather', 'city_id, date_id')
+    upsert_data(df_city, "dim_city", "city_id")
+    upsert_data(df_date, "dim_date", "date_id")
+    upsert_data(df_fact, "fact_weather", "city_id, date_id")
