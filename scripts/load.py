@@ -35,7 +35,7 @@ def upsert_data(df: pd.DataFrame, table_name: str, conflict_keys):
     temp_table = f"temp_{table_name}"
     df.to_sql(temp_table, engine, if_exists="replace", index=False)
 
-    with engine.begin() as conn:  # SQLAlchemy 1.x/2.x: commit автоматом
+    with engine.begin() as conn:
         query = text(
             f"""
             INSERT INTO {table_name} ({", ".join(df.columns)})

@@ -9,7 +9,6 @@ from tenacity import retry, wait_exponential, stop_after_attempt, retry_if_excep
 
 load_dotenv()
 
-
 @retry(
     stop=stop_after_attempt(3),
     wait=wait_exponential(multiplier=1, min=2, max=10),
@@ -54,7 +53,7 @@ def extract_task(cities: list, execution_date: str, **kwargs) -> dict:
     # Для учебного проекта берем сегодня и 1 день назад (чтобы не тратить лимиты)
     # В реальном проекте можно range(7)
     dates_to_fetch = [
-        (datetime.now() - timedelta(days=i)).strftime("%Y-%m-%d") for i in range(2)
+        (datetime.now() - timedelta(days=i)).strftime("%Y-%m-%d") for i in range(7)
     ]
 
     result_paths = {}
